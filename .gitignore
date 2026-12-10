@@ -1,0 +1,6 @@
+IndyTweaks.asi
+IndyTweaks.log
+IndyTweaks-cache/
+build/
+dist/
+*.exe
