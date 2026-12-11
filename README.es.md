@@ -58,6 +58,10 @@ que está pendiente de comprobar. Si el mod no reconoce el ejecutable, no toca n
 Para cualquier otra versión, el código está abierto: las direcciones y cómo se encontró cada una están en
 [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés), así que se puede adaptar, a mano o con ayuda de una IA.
 
+**Pendiente:** que el mod busque el código que corrige por su forma (su "huella" de bytes) en vez de usar posiciones
+fijas del ejecutable, para que funcione con otras compilaciones del juego, como la de GOG, sin tener que adaptarlo.
+Ya está hecho en [indy-adventures-tweaks](https://github.com/MathiusSolis/indy-adventures-tweaks).
+
 ## Instalación
 
 Por ahora no hay releases para descargar: hay que compilarlo (ver

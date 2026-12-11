@@ -57,6 +57,10 @@ nothing and says so in the log.
 For any other version, the code is open: the addresses and how each one was found are in
 [docs/RESEARCH.md](docs/RESEARCH.md), so it can be adapted, by hand or with the help of an AI.
 
+**Pending:** make the mod find the code it fixes by its shape (its byte "fingerprint") instead of using fixed
+positions in the executable, so it works with other builds of the game, such as GOG's, without being adapted. It is
+already done in [indy-adventures-tweaks](https://github.com/MathiusSolis/indy-adventures-tweaks).
+
 ## Installation
 
 There are no releases to download yet, so for now you have to build it from source (see
