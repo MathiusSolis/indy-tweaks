@@ -1,10 +1,11 @@
 # indy-tweaks
 
-> **Hecho con IA.** La ingeniería inversa, el parche y esta documentación los hizo un asistente de IA (Claude, de
-> Anthropic), trabajando en el juego en vivo con el autor. El autor probó cada paso en el juego y decidió cómo debía
-> verse el resultado. Es programador, pero no especialista en bajo nivel/x86 ni en modding de juegos. En este
-> repositorio está todo lo necesario para comprobar, recompilar o mejorar el trabajo, para que alguien con esa
-> experiencia pueda verificarlo o seguir desde ahí. Ver [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés).
+> **Hecho con IA.** Todo lo técnico de este repositorio lo hizo Claude, el asistente de IA de Anthropic: la
+> ingeniería inversa, el código y la documentación. Trabajamos juntos sobre el juego en vivo: yo probé cada paso y
+> decidí cómo tenía que quedar, y el resultado es el que buscaba. No revisé el código en detalle; soy programador,
+> pero no especialista en bajo nivel/x86 ni en modding de juegos. Por eso dejé aquí todo lo necesario para comprobar,
+> recompilar o mejorar el trabajo, por si alguien con esa experiencia quiere revisarlo o llevarlo más lejos. Ver
+> [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés).
 
 [English](README.md) · **Español**
 
@@ -111,6 +112,7 @@ El mismo tipo de correcciones para otros juegos LEGO:
 - LEGO Star Wars: The Complete Saga: [complete-tweaks](https://github.com/MathiusSolis/complete-tweaks).
 - LEGO Star Wars II: [trilogy-tweaks](https://github.com/MathiusSolis/trilogy-tweaks).
 - LEGO Star Wars (2005): [lsw-tweaks](https://github.com/MathiusSolis/lsw-tweaks).
+- LEGO Indiana Jones 2: The Adventure Continues: [indy-adventures-tweaks](https://github.com/MathiusSolis/indy-adventures-tweaks).
 
 ## Créditos
 
