@@ -48,6 +48,9 @@ de las causas de los tirones; en este juego no bloquea el dibujo, así que aquí
 
 - Corrección para pantallas panorámicas (de 16:9 a 32:9).
 - Otras mejoras que vayan apareciendo al jugarlo.
+- Un ajuste del **campo de visión (FOV)** de la cámara, como el de
+  [pirates-tweaks](https://github.com/MathiusSolis/pirates-tweaks): útil en pantallas panorámicas, donde la vista puede
+  sentirse demasiado cerrada.
 
 ## Versiones de las tiendas
 
