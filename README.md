@@ -54,8 +54,9 @@ not block drawing, so here it only saves some loading time.
 
 ### Physics above 60 fps
 
-The game was designed for 60 fps, and PCGamingWiki describes two problems above that rate. The mod fixes both: at any
-frame rate the character climbs and jumps as at 60 fps. At 60 fps nothing changes.
+The game was designed for 60 fps, and [PCGamingWiki](https://www.pcgamingwiki.com/wiki/Lego_Indiana_Jones:_The_Original_Adventures#Game_breaking_bugs_at_high_frame_rates)
+describes two problems above that rate. The mod fixes both: at any frame rate the character climbs and jumps as at
+60 fps. At 60 fps nothing changes.
 
 #### Climbing steps slowly
 
@@ -80,10 +81,17 @@ character is still standing there, and cancels it. The mod makes that first step
 At 500-1000 fps, jumping from the floor and from those objects, 34 of 44 jumps failed without the fix; with it, none of
 18 did. It also corrects a small loss of height: at 120 fps jumps were 2 % lower than at 60.
 
+**What was tested:** the same level at 60 and at 120 fps, with no noticeable differences, and the jumps also at
+500-1000 fps. The game has not been completed from start to finish with the mod. With these fixes there should be no
+problems, but if you find one, please [report it](#bugs-and-contributing).
+
 ### Optional: climb faster
 
 Even at 60 fps the character slows down a lot on stairs. If you want it to climb faster, raise `ClimbSpeed` in
 `IndyTweaks.ini`. It only affects the players. See [Configuration](#configuration).
+
+There is no limit on the value, so you can look for the speed you like. It was tested up to about `1.9`: with higher
+values the character may behave strangely when climbing. If that happens, lower it.
 
 ## Configuration
 
@@ -187,6 +195,18 @@ Any i686 MinGW-w64 toolchain (`i686-w64-mingw32-gcc`) works on other systems.
 
 The full story is in [docs/RESEARCH.md](docs/RESEARCH.md): how everything was measured, the false leads and the
 addresses.
+
+## Bugs and contributing
+
+If you find a bug, something that does not work well or a new problem in the game, for example at high frame rates, open
+an [issue](https://github.com/MathiusSolis/indy-tweaks/issues) in this repository. It helps a lot to say:
+- in which level it happens, and when;
+- your frame rate, and whether you play on Windows or Linux;
+- whether it also happens without the mod;
+- the mod's log file (`IndyTweaks.log`).
+
+If you want to fix it yourself, pull requests are welcome. The idea is to gather the improvements here, so that they
+are useful to everyone.
 
 ## Related
 

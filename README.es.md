@@ -56,8 +56,9 @@ de las causas de los tirones; en este juego no bloquea el dibujo, así que aquí
 
 ### Física a más de 60 FPS
 
-El juego fue pensado para 60 FPS, y PCGamingWiki describe dos problemas por encima de esa tasa. El mod corrige los
-dos: a cualquier tasa de FPS, el personaje sube y salta como a 60. A 60 FPS no cambia nada.
+El juego fue pensado para 60 FPS, y [PCGamingWiki](https://www.pcgamingwiki.com/wiki/Lego_Indiana_Jones:_The_Original_Adventures#Game_breaking_bugs_at_high_frame_rates)
+describe dos problemas por encima de esa tasa. El mod corrige los dos: a cualquier tasa de FPS, el personaje sube y
+salta como a 60. A 60 FPS no cambia nada.
 
 #### Subir escalones muy lento
 
@@ -83,10 +84,17 @@ A 500-1000 FPS, saltando desde el suelo y sobre esos objetos, sin el arreglo fal
 arreglo, ninguno de 18. También corrige una pequeña pérdida de altura: a 120 FPS los saltos llegaban un 2 % más bajo
 que a 60.
 
+**Hasta dónde se probó:** el mismo nivel a 60 y a 120 FPS, sin notar diferencias, y los saltos también a 500-1000 FPS.
+El juego no se ha completado de principio a fin con el mod. Con estos arreglos no debería haber problemas, pero si
+encuentras alguno, [avísalo](#errores-y-colaboración).
+
 ### Opcional: subir más rápido
 
 Incluso a 60 FPS el personaje se frena bastante en las escaleras. Si quieres que suba más rápido, aumenta
 `ClimbSpeed` en `IndyTweaks.ini`. Solo afecta a los jugadores. Ver [Configuración](#configuración).
+
+El valor no tiene límite, para que cada uno busque la velocidad que más le guste. Se probó hasta cerca de `1.9`: con
+valores más altos el personaje podría comportarse raro al subir. Si te pasa, bájalo.
 
 ## Configuración
 
@@ -192,6 +200,18 @@ En otros sistemas sirve cualquier toolchain MinGW-w64 i686 (`i686-w64-mingw32-gc
 
 La historia completa está en [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés): cómo se midió todo, las pistas
 falsas y las direcciones.
+
+## Errores y colaboración
+
+Si encuentras un error, algo que no funciona bien o un problema nuevo del juego, por ejemplo a tasas de FPS altas, abre
+un [issue](https://github.com/MathiusSolis/indy-tweaks/issues) en este repositorio. Ayuda mucho que indiques:
+- en qué nivel y en qué momento ocurre;
+- a cuántos FPS juegas, y si es en Windows o Linux;
+- si también pasa sin el mod;
+- el archivo de registro del mod (`IndyTweaks.log`).
+
+Si quieres corregirlo tú, las pull requests son bienvenidas. La idea es reunir las mejoras aquí, para que les sirvan a
+todos.
 
 ## Relacionado
 
