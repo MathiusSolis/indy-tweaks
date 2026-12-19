@@ -3,7 +3,7 @@ CC      = i686-w64-mingw32-gcc
 CFLAGS  = -O2 -Wall -Wextra
 LDFLAGS = -shared -s -static-libgcc
 
-VERSION = 0.1
+VERSION = 0.2
 
 all: IndyTweaks.asi
 
@@ -12,7 +12,7 @@ IndyTweaks.asi: src/indytweaks.c
 
 dist: IndyTweaks.asi
 	@mkdir -p dist
-	python3 -c "import zipfile; z=zipfile.ZipFile('dist/IndyTweaks-$(VERSION).zip','w',zipfile.ZIP_DEFLATED); [z.write(f) for f in ('IndyTweaks.asi','README.md','README.es.md','LICENSE')]; z.close()"
+	python3 -c "import zipfile; z=zipfile.ZipFile('dist/IndyTweaks-$(VERSION).zip','w',zipfile.ZIP_DEFLATED); [z.write(f) for f in ('IndyTweaks.asi','IndyTweaks.ini','README.md','README.es.md','LICENSE')]; z.close()"
 
 clean:
 	rm -rf IndyTweaks.asi dist

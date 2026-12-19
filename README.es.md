@@ -10,9 +10,10 @@
 [English](README.md) · **Español**
 
 **indy-tweaks** es un mod para **LEGO Indiana Jones: The Original Adventures** (PC, versión de Steam,
-`LEGOIndy.exe`). Por ahora quita los **tirones al pasar de una parte de un nivel a otra**.
+`LEGOIndy.exe`). Quita los **tirones al pasar de una parte de un nivel a otra** y corrige dos **problemas de física a
+más de 60 FPS**: personajes que suben los escalones muy lento y saltos que fallan en algunas plataformas.
 
-Es el comienzo del mod: más adelante se sumarán otras mejoras, como la corrección para pantallas panorámicas.
+Más adelante se sumarán otras mejoras, como la corrección para pantallas panorámicas.
 
 ## Qué corrige
 
@@ -23,9 +24,7 @@ Es el comienzo del mod: más adelante se sumarán otras mejoras, como la correcc
 > trabajo pesado cada vez que carga una parte del nivel, y el dibujo tiene que esperar. Eso es lo que corrige el mod.
 > Ocurren a cualquier tasa.
 >
-> **Probado solo a 60 FPS.** No se probó a más porque, según PCGamingWiki, por encima de esa tasa el propio juego
-> tiene problemas, por ejemplo con la física. No es una limitación del mod, que no cambia la tasa de FPS ni corrige
-> esos problemas.
+> Probado a 60 y 120 FPS.
 
 #### Tirones al cambiar de zona
 
@@ -45,7 +44,7 @@ datos, le entrega el que ya está hecho. Solo el primer cruce de cada sesión co
 fluidos. Solo se guardan los cube maps que tardaron 10 ms o más en crearse (como mucho 32), así que el gasto de
 memoria es mínimo.
 
-**Probado a 60 FPS**, en una zona que daba un tirón en cada cruce, ida y vuelta, y en una cueva de esa misma zona que
+**Probado** en una zona que daba un tirón en cada cruce, ida y vuelta, y en una cueva de esa misma zona que
 también lo daba: después del primer cruce, ningún tirón.
 
 #### Caché de shaders
@@ -54,6 +53,66 @@ El juego también compila sus shaders (los pequeños programas que le dicen a la
 material) mientras se juega. indy-tweaks guarda los ya compilados en la carpeta `IndyTweaks-cache`, junto al juego,
 para que las cargas siguientes se salten la compilación. En LEGO Star Wars: The Complete Saga esa compilación era una
 de las causas de los tirones; en este juego no bloquea el dibujo, así que aquí solo ahorra algo de tiempo de carga.
+
+### Física a más de 60 FPS
+
+El juego fue pensado para 60 FPS, y PCGamingWiki describe dos problemas por encima de esa tasa. El mod corrige los
+dos: a cualquier tasa de FPS, el personaje sube y salta como a 60. A 60 FPS no cambia nada.
+
+#### Subir escalones muy lento
+
+Mientras más FPS, más lento sube el personaje las escaleras y otros bordes pequeños. Cada vez que toca el borde de un
+escalón, el juego le quita parte de la velocidad, y lo hace **en cada fotograma**: a 120 FPS la pierde el doble de
+veces por segundo que a 60. El mod hace que pierda lo mismo por segundo que a 60 FPS.
+
+Tiempo en subir el mismo tramo de una escalera:
+
+| | Tiempo |
+|---|---|
+| 60 FPS, original | 1,85 s |
+| 120 FPS, sin el arreglo | 2,45 s |
+| 120 FPS, con el arreglo | 1,86 s |
+
+#### Saltos que fallan en algunas plataformas
+
+A FPS muy altos, el personaje no puede saltar cuando está parado sobre ciertos objetos, como mesas o piezas de LEGO:
+aprietas saltar y se queda en el mismo lugar. En su primer fotograma, el salto sube tan poco que el juego cree que el
+personaje sigue parado ahí, y lo cancela. El mod hace más grande ese primer paso.
+
+A 500-1000 FPS, saltando desde el suelo y sobre esos objetos, sin el arreglo fallaron 34 de 44 saltos; con el
+arreglo, ninguno de 18. También corrige una pequeña pérdida de altura: a 120 FPS los saltos llegaban un 2 % más bajo
+que a 60.
+
+### Opcional: subir más rápido
+
+Incluso a 60 FPS el personaje se frena bastante en las escaleras. Si quieres que suba más rápido, aumenta
+`ClimbSpeed` en `IndyTweaks.ini`. Solo afecta a los jugadores. Ver [Configuración](#configuración).
+
+## Configuración
+
+`IndyTweaks.ini`, junto al `.asi`. Puedes cambiarlo mientras juegas: guarda el archivo y se aplica en uno o dos
+segundos.
+
+```ini
+[Physics]
+FixAbove60fps = on
+ClimbSpeed = 1.0
+```
+
+| Opción | Qué hace |
+|---|---|
+| `FixAbove60fps` | `on` (por defecto): subir y saltar como a 60 FPS, a cualquier tasa. `off`: como el juego original. |
+| `ClimbSpeed` | `1.0` (por defecto): la velocidad original. Cualquier valor más alto es más rápido, por ejemplo `1.5`. Desde cerca de `2.2` los escalones ya no frenan al personaje y un valor mayor no cambia nada. |
+
+## Jugar a más de 60 FPS en Linux
+
+En pantalla completa el juego pide un modo de 60 Hz, y DXVK lo limita a 60 FPS aunque la pantalla funcione a más. Para
+quitar ese límite, agrega esto a las opciones de lanzamiento y deja activada la sincronización vertical del juego, para
+que siga a tu pantalla:
+```
+DXVK_CONFIG="d3d9.maxFrameRate = -1" WINEDLLOVERRIDES="dinput8=n,b" %command%
+```
+Probado a 120 FPS en una pantalla de 120 Hz. En Windows todavía no se ha probado.
 
 ## Próximamente
 
@@ -88,7 +147,7 @@ Requisitos:
   renombrado a **`dinput8.dll`** (el juego carga DirectInput 8).
 
 Pasos:
-1. Copia `dinput8.dll` e `IndyTweaks.asi` a la carpeta del juego, junto a `LEGOIndy.exe`.
+1. Copia `dinput8.dll`, `IndyTweaks.asi` e `IndyTweaks.ini` a la carpeta del juego, junto a `LEGOIndy.exe`.
 2. **Linux / Steam Deck (Proton):** Wine solo usa un `dinput8.dll` nativo si se lo indicas. Agrega esto a las
    opciones de lanzamiento del juego en Steam:
    ```
@@ -96,13 +155,14 @@ Pasos:
    ```
 3. Inicia el juego. `IndyTweaks.log` aparece junto al `.asi`, por ejemplo:
    ```
-   IndyTweaks 0.1
+   IndyTweaks 0.2
    Shader compilation without the render lock + cache: on
    Cube map reuse: on
+   Steps and jumps: on (FixAbove60fps on, ClimbSpeed 1.00)
    cube map e6f218d195b14928 (1048784 bytes) built in 71.6 ms: kept for reuse
    ```
 
-Para desinstalar, borra `IndyTweaks.asi` (y, si quieres, la carpeta `IndyTweaks-cache`; se vuelve a crear sola).
+Para desinstalar, borra `IndyTweaks.asi` e `IndyTweaks.ini` (y, si quieres, la carpeta `IndyTweaks-cache`; se vuelve a crear sola).
 
 ## Compilar desde el código fuente
 
@@ -127,8 +187,10 @@ En otros sistemas sirve cualquier toolchain MinGW-w64 i686 (`i686-w64-mingw32-gc
   llegan los mismos datos (mismo dispositivo, mismo tamaño y mismo hash del contenido).
 - Shaders: la importación de `D3DXCompileShader` (ranura `0x2A17CFC`) se redirige a una caché en disco, igual que en
   complete-tweaks.
+- Escalones y saltos: tres llamadas del código que mueve a los personajes pasan por el `.asi`, que corrige la velocidad
+  que queda después de un choque y el primer fotograma del salto según lo que dura cada fotograma.
 
-La historia completa está en [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés): cómo se midió el tirón, las pistas
+La historia completa está en [docs/RESEARCH.md](docs/RESEARCH.md) (en inglés): cómo se midió todo, las pistas
 falsas y las direcciones.
 
 ## Relacionado
@@ -150,6 +212,9 @@ El mismo tipo de correcciones para otros juegos LEGO:
 ## Créditos
 
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) de ThirteenAG.
+- [SagaTweaks](https://github.com/rootBrz/SagaTweaks), de rootBrz (GPL-3.0), para LEGO Star Wars: The Complete Saga, que
+  usa el mismo motor: ya había resuelto allí estos dos problemas de física, y su forma de hacerlo es la base de los
+  arreglos de este mod.
 - Herramientas: Ghidra, capstone, gdb, Linux `perf`, GNU binutils / MinGW-w64.
 
 ## Licencia

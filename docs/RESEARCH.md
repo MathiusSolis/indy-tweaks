@@ -5,7 +5,7 @@ addresses in the disassembler equal addresses in the running process). There are
 `FUN_006ba4f0` are Ghidra's automatic names, and every meaning below was inferred from code and from live
 experiments. Treat them as working hypotheses. The code is in `src/indytweaks.c`.
 
-Work was done on Linux (CachyOS, Proton, DXVK) with the game running at 60 fps, and every change was checked in game
+Work was done on Linux (CachyOS, Proton, DXVK) with the game running at 60 fps (section 3: 60, 120 and 500-1000 fps), and every change was checked in game
 by a human player.
 
 ## 1. Getting the code
@@ -75,7 +75,55 @@ Result: the cube map is built once (71.6 ms, first crossing) and returned from t
 render lock was never held by another thread for 10 ms or more, and the player saw no hitch, in the area and in a
 cave next to it that also used to hitch.
 
-## 3. Addresses
+## 3. Physics above 60 fps
+
+Frame time: float `[0xA90C28]`, in seconds; frame counter `[0x9CBCD0]`. Characters: array at `[0xAADEE4]`, count
+`[0xAADEE0]`, `0x15B0` bytes each; position `+0x5C`, velocity `+0x68`, flags `+0x1FC` (bit `0x80`: player).
+`tools/physics/record_player.py` logs position and velocity of every frame from outside, without stopping the game.
+
+The engine is the one of LEGO Star Wars: The Complete Saga. SagaTweaks (GPL-3.0) had solved both problems there; the
+equivalent code was found here by its constants (0.005, 0.0003, 0.75) and its call chain.
+
+| Here | The Complete Saga | What |
+|---|---|---|
+| `0x41D890` | `0x416D60` | character mover |
+| `0x578B40` | `0x68F940` | swept collision |
+| `0x578040` | `0x68EE40` | step-up probe |
+| `0x41E594` | `0x4178D6` | velocity = resolved movement / dt |
+
+### 3.1 Steps
+
+One staircase, stretch from y = -1.0 to y = -0.5, median:
+
+| | Time |
+|---|---|
+| 60 fps | 1.85 s (9 climbs; 1.83 s with the mod, 5 climbs) |
+| 120 fps, original | 2.45 s (7) |
+| velocity blend of SagaTweaks, ease 0.19 or 0 | 2.07 s (2 + 2) |
+| same, vertical speed not blended | 1.08 s (2): the upward speed doubles |
+| same + 0.15 less horizontal loss at 120 fps | 1.87 s (2); final build 1.86 s (4) |
+
+At each edge the character hangs for a moment while it is lifted: 3 frames at 60 fps, 8-10 at 120. The blend keeps part
+of the velocity from before the contact (`VelRebuild`). The last correction (`EDGE_LOSS`) is fitted at 120 fps and
+scales with `1 - 60 dt`; what it compensates was not identified. At about 750 fps there is only one climb, as expected
+for its `ClimbSpeed`. The step-up code also multiplies the vertical speed by 0.75 per call (`0x5787C5`), now
+`0.75 ^ (60 dt)`.
+
+`ClimbSpeed` scales the horizontal loss of players while the contact lifts them. Measured at 120 fps before that
+condition was added: share of the loss 0.588 -> 1.40 s, 0.353 -> 1.17 s, 0.176 -> 0.98 s. Final build, 1.5: 1.26 s.
+
+### 3.2 Jumps
+
+A jump sets the vertical speed (1.9) and the next frame moves the character by speed * dt. Gravity is 5.0. The apex is
+`v^2 / 2g + v dt / 2`: 0.377 at 60 fps and 0.369 at 120, exactly as measured (0.376 and 0.369). At 500-1000 fps the
+first step is so small that, on objects, the next frame still counts as standing: the jump ends after 1-2 ms.
+
+`MoveStep` replaces the call at `0x41E0A4` (movement = velocity * dt) and uses `(dt + 1/60) / 2` for the vertical part of
+a jump's first frame. That gives the 60 fps apex at any rate without touching the speed, so no gravity value is needed,
+and a first step of at least half the one at 60 fps. Measured: 0.377 at 120 fps (24 jumps). At 500-1000 fps 34 of 44
+jumps were cancelled without it and 0 of 18 with it.
+
+## 4. Addresses
 
 | Address | What |
 |---|---|
@@ -86,11 +134,12 @@ cave next to it that also used to hitch.
 | `0x6BA4F0` / `0x6BA510` | enter / leave lock by id |
 | `0x521620` | main loop: takes the render lock each frame |
 
-## 4. Tools
+## 5. Tools
 
 | File | Purpose |
 |---|---|
 | `tools/dump_text.py PID EXE OUT` | Copy the decrypted sections of the running game into an exe copy. |
+| `tools/physics/record_player.py` | Log frame time, position and velocity of the players, one file per session. |
 | `tools/stutter/record.sh [secs]` | perf + main-thread PE stacks while the game runs (no gdb). |
 | `tools/stutter/blocks.py rec.log` | Longest main-thread blocks in a recording. |
 
