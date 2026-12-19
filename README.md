@@ -16,7 +16,18 @@ This is where the mod starts: more improvements will follow, such as a fix for w
 
 ## What it fixes
 
-### Hitches when changing areas
+### Stuttering
+
+> [!NOTE]
+> **The hitches have nothing to do with the frame rate itself**, but with how the game works inside: it repeats heavy
+> work every time it loads a part of the level, and drawing has to wait. That is what the mod fixes. They happen at
+> any rate.
+>
+> **Only tested at 60 fps.** It was not tested above that because, according to PCGamingWiki, the game itself has
+> problems above that rate, for example with its physics. That is not a limit of the mod, which neither changes the
+> frame rate nor fixes those problems.
+
+#### Hitches when changing areas
 
 Every level is split into parts. While you play, the game loads the part you are heading for in the background, so
 there is no loading screen when you walk in. At certain spots in a level, every time you cross them, the game
@@ -35,11 +46,7 @@ smooth. Only cube maps that took 10 ms or more to build are kept (32 at most), s
 **Tested at 60 fps**, in an area that hitched on every crossing, back and forth, and in a cave in that same area that
 hitched too: after the first crossing, no hitches at all.
 
-It was not tested above 60 fps because, according to PCGamingWiki, the game itself has problems above that rate, for
-example with its physics. That is not a limit of the mod, which neither changes the frame rate nor fixes those
-problems.
-
-### Shader cache
+#### Shader cache
 
 The game also compiles its shaders (the small programs that tell the graphics card how to draw each material) during
 play. indy-tweaks keeps the compiled ones in the `IndyTweaks-cache` folder next to the game, so later loads skip the

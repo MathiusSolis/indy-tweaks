@@ -16,7 +16,18 @@ Es el comienzo del mod: más adelante se sumarán otras mejoras, como la correcc
 
 ## Qué corrige
 
-### Tirones al cambiar de zona
+### Tirones (stuttering)
+
+> [!NOTE]
+> **Los tirones no tienen que ver con la tasa de FPS en sí**, sino con cómo trabaja el juego por dentro: repite un
+> trabajo pesado cada vez que carga una parte del nivel, y el dibujo tiene que esperar. Eso es lo que corrige el mod.
+> Ocurren a cualquier tasa.
+>
+> **Probado solo a 60 FPS.** No se probó a más porque, según PCGamingWiki, por encima de esa tasa el propio juego
+> tiene problemas, por ejemplo con la física. No es una limitación del mod, que no cambia la tasa de FPS ni corrige
+> esos problemas.
+
+#### Tirones al cambiar de zona
 
 Cada nivel está dividido en partes. Mientras juegas, el juego carga en segundo plano la parte hacia la que te
 acercas, para que al entrar no haya pantalla de carga. En ciertos puntos de un nivel, cada vez que los cruzas, el
@@ -37,10 +48,7 @@ memoria es mínimo.
 **Probado a 60 FPS**, en una zona que daba un tirón en cada cruce, ida y vuelta, y en una cueva de esa misma zona que
 también lo daba: después del primer cruce, ningún tirón.
 
-No se probó a más de 60 FPS porque, según PCGamingWiki, por encima de esa tasa el propio juego tiene problemas, por
-ejemplo con la física. No es una limitación del mod, que no cambia la tasa de FPS ni corrige esos problemas.
-
-### Caché de shaders
+#### Caché de shaders
 
 El juego también compila sus shaders (los pequeños programas que le dicen a la tarjeta gráfica cómo dibujar cada
 material) mientras se juega. indy-tweaks guarda los ya compilados en la carpeta `IndyTweaks-cache`, junto al juego,
