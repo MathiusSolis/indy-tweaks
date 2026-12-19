@@ -34,8 +34,11 @@ datos, le entrega el que ya está hecho. Solo el primer cruce de cada sesión co
 fluidos. Solo se guardan los cube maps que tardaron 10 ms o más en crearse (como mucho 32), así que el gasto de
 memoria es mínimo.
 
-Probado en una zona que daba un tirón en cada cruce, ida y vuelta, y en una cueva de esa misma zona que también lo
-daba: después del primer cruce, ningún tirón.
+**Probado a 60 FPS**, en una zona que daba un tirón en cada cruce, ida y vuelta, y en una cueva de esa misma zona que
+también lo daba: después del primer cruce, ningún tirón.
+
+No se probó a más de 60 FPS porque, según PCGamingWiki, por encima de esa tasa el propio juego tiene problemas, por
+ejemplo con la física. No es una limitación del mod, que no cambia la tasa de FPS ni corrige esos problemas.
 
 ### Caché de shaders
 

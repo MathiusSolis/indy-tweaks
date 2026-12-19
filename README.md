@@ -32,8 +32,12 @@ indy-tweaks keeps that cube map the first time it is built and, when the game as
 hands back the one it already has. Only the first crossing in each session still hitches; the following ones are
 smooth. Only cube maps that took 10 ms or more to build are kept (32 at most), so the memory cost is minimal.
 
-Tested in an area that hitched on every crossing, back and forth, and in a cave in that same area that hitched too:
-after the first crossing, no hitches at all.
+**Tested at 60 fps**, in an area that hitched on every crossing, back and forth, and in a cave in that same area that
+hitched too: after the first crossing, no hitches at all.
+
+It was not tested above 60 fps because, according to PCGamingWiki, the game itself has problems above that rate, for
+example with its physics. That is not a limit of the mod, which neither changes the frame rate nor fixes those
+problems.
 
 ### Shader cache
 
